@@ -1,0 +1,21 @@
+services:
+  sovra-document-intelligence-api:
+    build:
+      context: .
+    image: sovra-document-intelligence-api:latest
+    container_name: sovra-document-intelligence-api
+    environment:
+      SOVRA_DOCUMENT_HOST: "0.0.0.0"
+      SOVRA_DOCUMENT_PORT: "8005"
+      SOVRA_DOCUMENT_OLLAMA_BASE_URL: "${SOVRA_DOCUMENT_OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      SOVRA_DOCUMENT_EMBEDDING_MODEL: "${SOVRA_DOCUMENT_EMBEDDING_MODEL:-nomic-embed-text}"
+      SOVRA_DOCUMENT_LLM_MODEL: "${SOVRA_DOCUMENT_LLM_MODEL:-qwen3:4b}"
+      SOVRA_DOCUMENT_OLLAMA_THINK: "${SOVRA_DOCUMENT_OLLAMA_THINK:-false}"
+      SOVRA_DOCUMENT_DEBUG_LLM: "${SOVRA_DOCUMENT_DEBUG_LLM:-true}"
+      SOVRA_DOCUMENT_LLM_LOG_PREVIEW_CHARS: "${SOVRA_DOCUMENT_LLM_LOG_PREVIEW_CHARS:-4000}"
+      SOVRA_DOCUMENT_CORS_ALLOWED_ORIGINS: "${SOVRA_DOCUMENT_CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}"
+    ports:
+      - "${SOVRA_DOCUMENT_HOST_PORT:-8005}:8005"
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped
